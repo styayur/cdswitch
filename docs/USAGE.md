@@ -1,3 +1,28 @@
+# cdswitch launcher
+
+Use PowerShell 7.4+ on Windows. No arguments opens the menu in an interactive console. Redirected input defaults to Status. CLI launches use the current directory.
+
+| Run.bat argument | Behavior |
+| --- | --- |
+| `Status -Json` | Discovery, Desktop diagnostics, local catalog |
+| `Versions` | Explicitly execute installed CLI tools with `--version` |
+| `CodexNative` or `ClaudeNative` | Start the official executable without cdswitch routing |
+| `CodexRouted -Model vendor/model` or `ClaudeRouted -Model group/code` | Require a listed ID, optionally add `-StartGateway` |
+| `Magpie` | Open upstream manager |
+| `StartGateway` | Reuse a healthy local server or request `magpie serve` |
+| `DesktopNative` or `DesktopSaved` | Select GPT or the saved provider, append `-Launch -TasksStopped` only after safe exit |
+| `Diagnose` or `Recover -TransactionId ID` | Original diagnostic and conditional recovery |
+
+`-DryRun -Json` previews an agent without executing it. Actual interactive clients own their console. Use `-Port` to match Magpie settings. Prefer foreground `magpie serve` for temporary use and Ctrl+C for normal exit. Use upstream controls for managed instances. cdswitch never stops shared processes.
+
+### Optional Magpie
+
+Download a Windows CLI asset from [official releases](https://github.com/yetone/magpie-releases/releases), verify the published digest and provenance, and retain its MIT notice. Use `.\scripts\Manage-Tool.ps1 Install magpie -Binary D:\Downloads\magpie-cli-windows-amd64.exe -Sha256 HASH`. Update accepts the same arguments. Uninstall needs just the tool name. The installer never downloads or executes that file. Existing PATH installations stay independently managed. Upstream self-updates can cause a receipt mismatch. Inspect changed binaries before removing manually. Manage upstream data separately to preserve accounts.
+
+Authorize providers directly in Magpie and use its [catalog and group controls](https://github.com/yetone/magpie/blob/main/docs/reference.md). No credential import or client takeover is needed. Only a matching loopback listener and `/v1/models` catalog are accepted. The adapter uses a public loopback placeholder. Authenticated remote gateways are unsupported. Use only authorized APIs. [Anthropic supports Claude models through gateways](https://code.claude.com/docs/en/llm-gateway). Check a fresh task against provider usage and request evidence. Keep private logs outside this repository.
+
+[Codex](https://developers.openai.com/codex/config-reference/) uses Responses with per-process overrides. [Claude Code](https://code.claude.com/docs/en/cli-reference) uses a child-only base URL and model. Exit and choose Native to remove cdswitch overrides. Review independent client settings, project policy and upstream takeover before asserting native connectivity. Desktop uses the saved provider workflow below.
+
 # Commands and compatibility
 
 [Back to README](../README.md). Run script examples from the complete checkout in PowerShell 7.4+.

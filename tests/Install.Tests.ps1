@@ -64,14 +64,14 @@ Describe 'Installer lifecycle' {
         $legacy = '# legacy v0.2.0 single-file entry'
         [IO.File]::WriteAllText((Join-Path $codexHome 'codex-mode.ps1'), $legacy)
         $before = Get-ProtectedHash -CodexHome $codexHome
-        $target = Join-Path $TestDrive 'install-complete'
+        $target = Join-Path $TestDrive "`u{5b89}`u{88c5} `u{8def}`u{5f84} cdswitch"
 
         $result = Invoke-CodexInstaller -Arguments @('-Action', 'Install', '-InstallDirectory', $target, '-CodexHome', $codexHome, '-Json')
         $result.ExitCode | Should -Be 0
         $result.Json.State | Should -Be 'Installed'
         foreach ($relative in @('codex-mode.ps1', 'codex-mode.cmd', 'CodexModeSwitcher.psd1',
             'src/CodexMode.psm1', 'src/Config.ps1', 'scripts/Invoke-Command.ps1',
-            'install.ps1', 'install.json', 'release-manifest.json')) {
+            'Run.bat', 'cdswitch.ps1', 'adapters/Magpie.ps1', 'install.ps1', 'install.json', 'release-manifest.json')) {
             Test-Path -LiteralPath (Join-Path $target $relative) | Should -BeTrue
         }
         $legacyText = [IO.File]::ReadAllText((Join-Path $codexHome 'codex-mode.ps1'))

@@ -26,5 +26,5 @@ jobs:
       - name: Build and verify the complete release payload
         shell: pwsh
         run: |
-          $output = Join-Path $env:RUNNER_TEMP 'codex-mode-release'
+          $output = Join-Path $env:RUNNER_TEMP 'cdswitch-release'
           ./scripts/Build-Release.ps1 -OutputDirectory $output -Json

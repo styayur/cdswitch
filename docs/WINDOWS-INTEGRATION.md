@@ -7,23 +7,23 @@ model gateway, run background services, or replace Codex's official configuratio
 ## Install and import the module
 
 Windows and PowerShell 7.4+ are required. Download the complete
-`CodexModeSwitcher-<version>.zip` and `SHA256SUMS.txt` from
-[Releases](https://github.com/styayur/codex-mode-switcher/releases). Verify the archive hash
+`cdswitch-<version>.zip` and `SHA256SUMS.txt` from
+[Releases](https://github.com/styayur/cdswitch/releases). Verify the archive hash
 and review the source. Do not download only `codex-mode.ps1`; the entry point depends on the
 whole `src/` tree.
 
 ```powershell
-Get-FileHash .\CodexModeSwitcher-0.2.2.zip -Algorithm SHA256
+Get-FileHash .\cdswitch-0.3.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 # Compare the complete hash for the exact filename; stop on mismatch.
-Expand-Archive .\CodexModeSwitcher-0.2.2.zip -DestinationPath .
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install
-Import-Module "$env:LOCALAPPDATA\Programs\CodexModeSwitcher\CodexModeSwitcher.psd1"
+Expand-Archive .\cdswitch-0.3.0.zip -DestinationPath .
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
+Import-Module "$env:LOCALAPPDATA\Programs\cdswitch\CodexModeSwitcher.psd1"
 Get-Command -Module CodexModeSwitcher
 ```
 
 The installer uses the standalone program directory
-`%LOCALAPPDATA%\Programs\CodexModeSwitcher` by default. It preserves `CODEX_HOME`
+`%LOCALAPPDATA%\Programs\cdswitch` by default. It preserves `CODEX_HOME`
 configuration, credentials, sessions, state and backups, and can migrate a v0.1.0/v0.2.0
 single-file entry point with a backup and forwarding shim. See
 [installation, update and removal](INSTALL.md) for update, verify and uninstall.

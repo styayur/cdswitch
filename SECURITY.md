@@ -2,13 +2,13 @@
 
 ## Supported version
 
-Security fixes target the latest released 0.2.x line. Desktop end-to-end acceptance
+Security fixes target the latest released line. Desktop end-to-end acceptance
 remains pending; automated tests do not establish
 provider-side security, availability or configuration consumption.
 
 ## Reporting a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/styayur/codex-mode-switcher/security/advisories/new).
+Use [GitHub private vulnerability reporting](https://github.com/styayur/cdswitch/security/advisories/new).
 Do not post exploitable details or credentials publicly. Include a synthetic reproduction,
 version and PowerShell version. If private reporting is unavailable, ask for a private
 contact in an issue without disclosing the vulnerability.
@@ -72,3 +72,7 @@ that owned helper can be stopped at its timeout. UI delivery is controlled by Wi
 Integration operations are not crash-atomic across multiple files. Abrupt termination can
 leave partial/unrecorded artifacts requiring local review. Retained backups and receipts
 are not deleted by uninstall-all; the legacy PowerShell profile block is managed separately.
+
+## Launcher trust boundary
+
+Trust the local PATH, application directories, project and gateway. Versions explicitly runs installed tools. Catalog probes disable proxies and redirects, cap response size and check listener identity. Paths cannot authenticate local servers against attackers or prevent port reuse. Catalog IDs are private metadata. Clients inherit user environment, settings and hooks. Review upstream telemetry, updates, plugins and storage before use.

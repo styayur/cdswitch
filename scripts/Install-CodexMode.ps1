@@ -62,7 +62,12 @@ function Resolve-InstallDirectory {
     }
     $local = [Environment]::GetFolderPath('LocalApplicationData')
     if ([string]::IsNullOrWhiteSpace($local)) { $local = Join-Path $HOME '.local/share' }
-    return Resolve-FullDirectoryPath -Path (Join-Path $local 'Programs/CodexModeSwitcher') -Description 'Install directory'
+    $legacy = Join-Path $local 'Programs/CodexModeSwitcher'
+    $current = Join-Path $local 'Programs/cdswitch'
+    if (![IO.Directory]::Exists($current) -and [IO.File]::Exists((Join-Path $legacy 'install.json'))) {
+        $current = $legacy
+    }
+    return Resolve-FullDirectoryPath -Path $current -Description 'Install directory'
 }
 
 function Get-InstallerStateDirectory {
@@ -238,7 +243,7 @@ function Get-InstalledFileHealth {
 
 function Get-RepairCommand {
     param([Parameter(Mandatory)][string]$Target)
-    return "Download the complete CodexModeSwitcher-*.zip release archive, extract it, then run: pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install -Force -InstallDirectory `"$Target`""
+    return "Download the complete cdswitch-*.zip release archive (legacy releases used the complete CodexModeSwitcher-*.zip archive), extract it, then run: pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install -Force -InstallDirectory `"$Target`""
 }
 
 function Get-LegacyEntryContent {
