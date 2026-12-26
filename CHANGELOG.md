@@ -6,6 +6,7 @@
 - Rank eligible Magpie routes for Economy, Balanced, Frontier and Adaptive with conservative defaults for high-risk work. Keep Native independent.
 - Add paired CEB v1 fixture preparation, measurement validation, cost per successful task and optional historical usage display.
 - Regenerating a manifest from an extracted release no longer includes the stale manifest hash. Verify the embedded manifest against the published copy. Installer receipts still cover the final manifest bytes.
+- Use PowerShell 7 for read-only Windows discovery with an inbox compatibility bridge for missing cmdlets. Recognize the verified App and Skydive shared executable and exclude the specific iconless Codex CLI registration. Other ambiguous installations remain blocked.
 - Extend offline tool management to RTK OSS. Retain v0.3 and older installation identities. No live billing benefit is claimed.
 
 ## [0.3.0] - 2026-12-26 — Convergence

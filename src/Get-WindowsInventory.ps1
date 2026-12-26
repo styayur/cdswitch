@@ -1,9 +1,12 @@
-# Windows PowerShell 5.1 bridge for the Windows inbox Appx/StartLayout modules.
+# Windows inbox Appx/StartLayout discovery for PowerShell 7 and the 5.1 bridge.
 # Only installation metadata is returned. This script never launches an app.
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+if ($PSVersionTable.PSEdition -eq 'Core' -and
+    (!(Get-Command Get-StartApps -ErrorAction SilentlyContinue) -or
+     !(Get-Command Get-AppxPackage -ErrorAction SilentlyContinue))) { exit 3 }
 $packages = @()
 $registry = @()
 $complete = $true

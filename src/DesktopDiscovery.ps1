@@ -1,9 +1,21 @@
 function Get-WindowsDesktopInventory {
     if (-not $IsWindows) { return [pscustomobject]@{ Complete = $false; Packages = @(); Registry = @() } }
+    # Run the inbox inventory script under the current trusted PS7 runtime first.
+    # Keep the inbox bridge for systems missing Appx or StartLayout in PS7.
+    $runtime = Join-Path $PSHOME 'pwsh.exe'
+    $result = Invoke-InventoryProbe $runtime
+    if ($null -ne $result) { return $result }
+    $bridge = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
+    $result = Invoke-InventoryProbe $bridge
+    if ($null -ne $result) { return $result }
+    return [pscustomobject]@{ Complete = $false; Packages = @(); Registry = @() }
+}
+
+function Invoke-InventoryProbe([string]$Runtime) {
     $process = [Diagnostics.Process]::new()
     try {
         $process.StartInfo = [Diagnostics.ProcessStartInfo]::new()
-        $process.StartInfo.FileName = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
+        $process.StartInfo.FileName = $Runtime
         $process.StartInfo.UseShellExecute = $false
         $process.StartInfo.CreateNoWindow = $true
         $process.StartInfo.RedirectStandardOutput = $true
@@ -21,6 +33,7 @@ function Get-WindowsDesktopInventory {
             return [pscustomobject]@{ Complete = $false; Packages = @(); Registry = @() }
         }
         [void]$errors.GetAwaiter().GetResult()
+        if ($process.ExitCode -eq 3) { return $null }
         if ($process.ExitCode -ne 0) { throw 'Inventory failed' }
         return ($output.GetAwaiter().GetResult() | ConvertFrom-Json -ErrorAction Stop)
     } catch { return [pscustomobject]@{ Complete = $false; Packages = @(); Registry = @() } }
@@ -85,6 +98,8 @@ function Get-DesktopIdentity([string]$DesktopPath, [string]$DesktopAppId) {
         } catch { $incomplete = $true }
     }
     foreach ($entry in $inventory.Registry) {
+        # The official CLI uninstall registration has no Desktop GUI.
+        if ($entry.Name -ceq 'Codex CLI' -and $entry.Publisher -ceq 'OpenAI, Inc.' -and !$entry.DisplayIcon) { continue }
         if ($entry.Publisher -notmatch '^OpenAI' -or $entry.Name -notmatch '^Codex(?:\s|$)') { continue }
         # DisplayIcon is data, never a shell command. Only an exact EXE + icon index.
         $match = [regex]::Match($entry.DisplayIcon, '^\s*(?:"([^"]+\.exe)"|([^",]+\.exe))(?:,\s*-?\d+)?\s*$', 'IgnoreCase')
@@ -114,6 +129,17 @@ function Get-DesktopIdentity([string]$DesktopPath, [string]$DesktopAppId) {
     if (-not $selected.Count) {
         if ($DesktopPath -or $DesktopAppId) { return Get-DesktopIdentityRecord 'Unknown' 'RequestedIdentityNotRegistered' }
         return Get-DesktopIdentityRecord 'NotInstalled' 'NoSupportedRegistration'
+    }
+    # The Windows package also registers a Skydive shortcut to the same
+    # GUI. Only the exact verified pair can default to the main App identity.
+    if (!$DesktopAppId -and $selected.Count -eq 2) {
+        $family = 'OpenAI.Codex_2p2nqsd0c76g0'
+        $primary = @($selected | Where-Object { $_.Kind -eq 'Msix' -and
+            $_.PackageFamily -ceq $family -and $_.Aumid -ceq "$family!App" })
+        $secondary = @($selected | Where-Object { $_.Kind -eq 'Msix' -and
+            $_.PackageFamily -ceq $family -and $_.Aumid -ceq "$family!Skydive" })
+        if ($primary.Count -eq 1 -and $secondary.Count -eq 1 -and
+            $primary[0].ExecutablePath -ieq $secondary[0].ExecutablePath) { $selected = $primary }
     }
     if ($selected.Count -ne 1) { return Get-DesktopIdentityRecord 'Unknown' 'MultipleDesktopCandidates' }
     $selected[0].AllExecutablePaths = @($candidates.ExecutablePath | Sort-Object -Unique)
