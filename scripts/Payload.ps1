@@ -123,6 +123,9 @@ function Get-CodexModePayloadManifest {
     )
     $rootFull = [IO.Path]::GetFullPath($Root)
     $entries = foreach ($relative in @(Get-CodexModePayloadFile -Root $rootFull)) {
+        # A rebuilt manifest replaces the input manifest. The external checksum
+        # and the independently generated installer receipt cover its final bytes.
+        if ($relative -eq 'release-manifest.json') { continue }
         $path = Join-Path $rootFull $relative
         [ordered]@{
             path = $relative

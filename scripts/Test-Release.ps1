@@ -34,6 +34,10 @@ try {
 
     $manifestPath = if ($ManifestFile) { [IO.Path]::GetFullPath($ManifestFile) } else { Join-Path $payloadRoot 'release-manifest.json' }
     if (-not [IO.File]::Exists($manifestPath)) { throw "Release manifest is missing: $manifestPath" }
+    $embedded = Join-Path $payloadRoot 'release-manifest.json'
+    if (![IO.File]::Exists($embedded) -or (Get-CodexModeFileHash $embedded) -cne (Get-CodexModeFileHash $manifestPath)) {
+        throw 'Embedded release manifest missing or does not match the supplied manifest.'
+    }
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json -AsHashtable -ErrorAction Stop
     if ($manifest.owner -cne $script:CodexModeOwner -or $manifest.schema_version -ne 1) {
         throw 'Release manifest owner or schema is invalid.'
