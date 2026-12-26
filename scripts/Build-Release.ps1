@@ -1,7 +1,7 @@
 #requires -Version 7.4
 <#
 .SYNOPSIS
-Build and validate the complete Codex Mode Switcher release archive.
+Build and validate the complete cdswitch release archive.
 #>
 [CmdletBinding()]
 param(
@@ -23,22 +23,22 @@ if (-not $SkipCleanCheck -and @(git -C $root status --porcelain).Count) {
 }
 $payload = Assert-CodexModePayload -Root $root
 $version = [string]$payload.Version
-$archive = Join-Path $output "CodexModeSwitcher-$version.zip"
+$archive = Join-Path $output "cdswitch-$version.zip"
 $manifestOutput = Join-Path $output 'release-manifest.json'
 $checksumOutput = Join-Path $output 'SHA256SUMS.txt'
 foreach ($path in @($archive, $manifestOutput, $checksumOutput)) {
     if ([IO.File]::Exists($path)) { throw "Release output already exists; choose a fresh directory: $path" }
 }
 
-$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('codex-mode-build-' + [guid]::NewGuid().ToString('N'))
+$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('cdswitch-build-' + [guid]::NewGuid().ToString('N'))
 $sourceArchive = Join-Path $temporaryRoot 'source.zip'
 $extractRoot = Join-Path $temporaryRoot 'extract'
 try {
     [void][IO.Directory]::CreateDirectory($temporaryRoot)
-    git -C $root archive --format=zip --prefix=CodexModeSwitcher/ --output=$sourceArchive HEAD
+    git -C $root archive --format=zip --prefix=cdswitch/ --output=$sourceArchive HEAD
     if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
     Expand-Archive -LiteralPath $sourceArchive -DestinationPath $extractRoot -Force
-    $payloadRoot = Join-Path $extractRoot 'CodexModeSwitcher'
+    $payloadRoot = Join-Path $extractRoot 'cdswitch'
     $extracted = Assert-CodexModePayload -Root $payloadRoot
     $manifest = Get-CodexModePayloadManifest -Root $payloadRoot -Version $extracted.Version
     $manifestPath = Join-Path $payloadRoot 'release-manifest.json'

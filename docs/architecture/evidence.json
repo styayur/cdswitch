@@ -1,6 +1,6 @@
 {
   "diagram_source": "docs/architecture/README.md",
-  "reviewed_on": "2026-10-12",
+  "reviewed_on": "2026-12-26",
   "sources": [
     {
       "anchors": [
@@ -75,6 +75,24 @@
       "path": "src/Public.ps1",
       "anchors": [
         "function Start-CodexMode"
+      ]
+    },
+    {
+      "path": "cdswitch.ps1",
+      "anchors": [
+        "Get-LauncherStatus"
+      ]
+    },
+    {
+      "path": "adapters/Magpie.ps1",
+      "anchors": [
+        "Get-GatewayState"
+      ]
+    },
+    {
+      "path": "adapters/Clients.ps1",
+      "anchors": [
+        "Get-AgentStartInfo"
       ]
     }
   ],

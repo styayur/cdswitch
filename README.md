@@ -1,9 +1,11 @@
-# Codex Mode Switcher
+# cdswitch
 
-Switch between native GPT settings and one working custom provider in Codex Desktop on Windows. Start with `Diagnose` to inspect your configuration without changing it.
+Launch Codex CLI or Claude Code on Windows. Choose native mode or an authorized model on a local Magpie gateway. Codex Desktop keeps the original guarded switch between GPT and one saved custom provider.
 
-[![CI](https://github.com/styayur/codex-mode-switcher/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/codex-mode-switcher/actions/workflows/ci.yml)
-[中文说明](docs/README.zh-CN.md) · [Releases](https://github.com/styayur/codex-mode-switcher/releases) · [Recovery](docs/TROUBLESHOOTING.md)
+Double-click **Run.bat** after extraction. Run `.\Run.bat Status -Json` to inspect the environment or `.\Run.bat CodexNative -DryRun -Json` to preview a session. See [launcher options](docs/USAGE.md). Formerly Codex Mode Switcher, existing installs update in place.
+
+[![CI](https://github.com/styayur/cdswitch/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/cdswitch/actions/workflows/ci.yml)
+[中文说明](docs/README.zh-CN.md) · [Releases](https://github.com/styayur/cdswitch/releases) · [Recovery](docs/TROUBLESHOOTING.md)
 
 **Live Desktop provider end-to-end behavior remains unverified.** Observing an application process does not prove that it loaded a provider. This is an independent community tool, unaffiliated with OpenAI or DeepSeek.
 
@@ -11,15 +13,15 @@ Switch between native GPT settings and one working custom provider in Codex Desk
 
 Use **Windows and PowerShell 7.4+**, as your normal user. No administrator access, Codex CLI or third-party runtime module is required.
 
-Download the complete [`CodexModeSwitcher-0.2.2.zip`](https://github.com/styayur/codex-mode-switcher/releases/tag/v0.2.2) release archive, verify it against `SHA256SUMS.txt`, extract it and install:
+Download the complete [`cdswitch-0.3.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.3.0) release archive, verify it against `SHA256SUMS.txt`, extract it and install:
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install
-& "$env:LOCALAPPDATA\Programs\CodexModeSwitcher\codex-mode.ps1" Diagnose -Json
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
+& "$env:LOCALAPPDATA\Programs\cdswitch\codex-mode.ps1" Diagnose -Json
 ```
 
 The installer deploys the entry script and the complete module to
-`%LOCALAPPDATA%\Programs\CodexModeSwitcher`. It does not use `CODEX_HOME` as a program
+`%LOCALAPPDATA%\Programs\cdswitch`. It does not use `CODEX_HOME` as a program
 directory and leaves existing configuration, credentials, sessions, state and backups
 untouched. A v0.1.0/v0.2.0 single-file entry is backed up and replaced with a forwarding
 shim. **Do not download only `codex-mode.ps1`.** See [installation, update and removal](docs/INSTALL.md).

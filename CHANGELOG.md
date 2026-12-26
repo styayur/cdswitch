@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## [0.3.0] - 2026-12-26 — Convergence
+
+- Rename to cdswitch, add Run.bat, session previews, child-only native and routed sessions, Magpie manager and gateway discovery.
+- Preserve Desktop transactions, legacy commands, receipts, backups and upgrade paths. Fresh installations use Programs/cdswitch.
+- Add offline optional tool management, catalog fault tests and Windows path coverage. Interactive inference awaits human verification.
 
 ### Fixed
 

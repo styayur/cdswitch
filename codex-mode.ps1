@@ -35,14 +35,14 @@ if ($missingModuleFiles.Count) {
     $repair = if (Test-Path -LiteralPath $installerPath -PathType Leaf) {
         "pwsh -NoProfile -File `"$installerPath`" -Action Install -Force"
     } else {
-        'pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install -Force'
+        'pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install -Force'
     }
     $lines = [Collections.Generic.List[string]]::new()
     $lines.Add('Codex Mode Switcher is incomplete: the entry script is present but required module files are missing:')
     foreach ($missing in $missingModuleFiles) { $lines.Add("  - $missing") }
     $lines.Add('')
     $lines.Add('A v0.1.0/v0.2.0 single-file codex-mode.ps1 cannot be upgraded by replacing only that file.')
-    $lines.Add('Do not download only codex-mode.ps1. Download the complete CodexModeSwitcher-*.zip release archive, extract it, and run its installer:')
+    $lines.Add('Do not download only codex-mode.ps1. Download the complete cdswitch-*.zip release archive (legacy releases used the complete CodexModeSwitcher-*.zip archive), extract it, and run its installer:')
     $lines.Add("  $repair")
     $lines.Add('')
     $lines.Add('The installer deploys the full module to a standalone tool directory and safely migrates an existing single-file entry.')

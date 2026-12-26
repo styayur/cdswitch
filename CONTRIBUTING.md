@@ -23,7 +23,7 @@ mock call counts. Preserve existing regression scenarios; document intentional c
 changes rather than silently dropping tests.
 
 Keep PowerShell-native, CLI-first, read-only-first, reversible and minimal-dependency scope. Windows integration stays optional. Do not add a gateway, GUI, daemon,
-CLI profile launcher, forced termination or private Desktop API. Preserve unrelated config,
+forced termination or private Desktop API. CLI adapters must use child-only settings. Preserve unrelated config,
 back up before writes and refuse unsupported/ambiguous state. Update both language guides,
 troubleshooting, architecture evidence and CHANGELOG for behavior changes.
 

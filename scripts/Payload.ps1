@@ -2,8 +2,13 @@
 Set-StrictMode -Version Latest
 
 $script:CodexModeOwner = 'styayur.codex-mode-switcher'
-$script:CodexModeProduct = 'CodexModeSwitcher'
+$script:CodexModeProduct = 'cdswitch'
 $script:CodexModeRequiredFiles = @(
+    'Run.bat'
+    'cdswitch.ps1'
+    'adapters/Clients.ps1'
+    'adapters/Magpie.ps1'
+    'scripts/Manage-Tool.ps1'
     'codex-mode.ps1'
     'codex-mode.cmd'
     'CodexModeSwitcher.psd1'
@@ -36,6 +41,7 @@ $script:CodexModeOptionalFiles = @(
     'LICENSE'
     'SECURITY.md'
     'release-manifest.json'
+    'docs/INSTALL.md'
     'docs/USAGE.md'
     'docs/TROUBLESHOOTING.md'
     'docs/WINDOWS-INTEGRATION.md'
@@ -85,7 +91,7 @@ function Assert-CodexModePayload {
     }
     if ($missing.Count) {
         throw ("Incomplete Codex Mode Switcher distribution. Missing: " + ($missing -join ', ') +
-            ". Download the complete CodexModeSwitcher-*.zip release archive; do not copy only codex-mode.ps1.")
+            ". Download the complete cdswitch-*.zip release archive (legacy releases used the complete CodexModeSwitcher-*.zip archive); do not copy only codex-mode.ps1.")
     }
     $manifestPath = Join-Path $rootFull 'CodexModeSwitcher.psd1'
     $manifest = Import-PowerShellDataFile -LiteralPath $manifestPath
@@ -122,7 +128,8 @@ function Get-CodexModePayloadManifest {
         product = $script:CodexModeProduct
         version = $Version
         generated_at = [DateTime]::UtcNow.ToString('o')
-        entry = 'codex-mode.ps1'
+        entry = 'Run.bat'
+        legacy_entry = 'codex-mode.ps1'
         module = 'src/CodexMode.psm1'
         files = @($entries)
     }

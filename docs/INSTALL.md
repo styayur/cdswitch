@@ -1,18 +1,20 @@
 # Installation, update and removal
 
-Codex Mode Switcher is distributed as a complete archive. The entry script depends on
+cdswitch was formerly Codex Mode Switcher. When `Programs\cdswitch` is absent, the installer uses an existing `Programs\CodexModeSwitcher` with `install.json`. Use Update in place. Supply the original `-InstallDirectory` for custom paths or if both exist. Keep the original module name, shim and backup directory. Store personal data outside managed program directories.
+
+cdswitch is distributed as a complete archive. The entry script depends on
 `src/`, the module manifest, the cmd adapter and the installer. **Do not download only
 `codex-mode.ps1`.** A single-file v0.1.0/v0.2.0 entry cannot be upgraded by replacing that
 one file.
 
 ## Download
 
-1. Open [Releases](https://github.com/styayur/codex-mode-switcher/releases).
-2. Download `CodexModeSwitcher-<version>.zip`. This is the only installable asset.
+1. Open [Releases](https://github.com/styayur/cdswitch/releases).
+2. Download `cdswitch-<version>.zip`. This is the only installable asset.
 3. Download `SHA256SUMS.txt` and `release-manifest.json`; verify the archive:
 
 ```powershell
-Get-FileHash .\CodexModeSwitcher-0.2.2.zip -Algorithm SHA256
+Get-FileHash .\cdswitch-0.3.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -28,13 +30,13 @@ archive missing the module, entry point, installer or manifest coverage.
 ## Install
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
 ```
 
 The default program directory is:
 
 ```text
-%LOCALAPPDATA%\Programs\CodexModeSwitcher
+%LOCALAPPDATA%\Programs\cdswitch
 ```
 
 The installer deploys the entry script, cmd adapter, module manifest, the complete `src/`
@@ -47,8 +49,8 @@ tree, installer, documentation and an ownership receipt. It also creates a
 Use a different program directory when needed:
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install `
-  -InstallDirectory 'D:\Tools\CodexModeSwitcher'
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install `
+  -InstallDirectory 'D:\Tools\cdswitch'
 ```
 
 The install directory must be outside `CODEX_HOME`, cannot be a filesystem root and cannot
@@ -63,7 +65,7 @@ directory under `%LOCALAPPDATA%\CodexModeSwitcher\installer\legacy-backups`. It 
 small forwarding shim so the familiar `codex-mode.ps1` path continues to work:
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Install
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
 & "$env:CODEX_HOME\codex-mode.ps1" Status
 ```
 
@@ -78,7 +80,7 @@ supplied. Use `-NoLegacyEntry` to leave an existing entry completely untouched.
 Run the installer from a newly extracted, newer complete archive:
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Update
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Update
 ```
 
 Update verifies the current installation receipt and hashes first, stages and imports the
@@ -89,8 +91,8 @@ original file. An installed copy cannot update itself without a newer source arc
 ## Verify
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Verify
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Verify -Json
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Verify
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Verify -Json
 ```
 
 Verify is read-only. It checks the ownership receipt, every installed file hash, required
@@ -103,7 +105,7 @@ a raw `Import-Module` exception.
 ## Uninstall
 
 ```powershell
-pwsh -NoProfile -File .\CodexModeSwitcher\install.ps1 -Action Uninstall
+pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Uninstall
 ```
 
 Uninstall removes the standalone program directory and any forwarding shims created by the
@@ -115,7 +117,7 @@ Optional Terminal, Start Menu and notification integrations are separate user-le
 artifacts. Remove them explicitly before uninstalling the program:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\CodexModeSwitcher\codex-mode.ps1" integration uninstall-all -Apply
+& "$env:LOCALAPPDATA\Programs\cdswitch\codex-mode.ps1" integration uninstall-all -Apply
 ```
 
 Uninstall never removes `CODEX_HOME` configuration, credentials, `mode-switcher/` state,

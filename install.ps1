@@ -26,7 +26,7 @@ $installer = Join-Path $PSScriptRoot 'scripts/Install-CodexMode.ps1'
 if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
     $message = @(
         'Codex Mode Switcher is incomplete: install.ps1 is present but scripts/Install-CodexMode.ps1 is missing.'
-        'Download the complete CodexModeSwitcher-*.zip release archive and extract it before installing.'
+        'Download the complete cdswitch-*.zip release archive (legacy releases used the complete CodexModeSwitcher-*.zip archive) and extract it before installing.'
         'Do not download only codex-mode.ps1 or install.ps1; both depend on the full distribution.'
         'No Codex configuration, credentials, sessions or backups were changed.'
     ) -join [Environment]::NewLine

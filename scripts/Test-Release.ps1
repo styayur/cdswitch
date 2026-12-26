@@ -23,11 +23,11 @@ try {
     [void][IO.Directory]::CreateDirectory($extractRoot)
     Expand-Archive -LiteralPath $archivePath -DestinationPath $extractRoot -Force
     $roots = @(Get-ChildItem -LiteralPath $extractRoot -Directory)
-    if ($roots.Count -ne 1 -or $roots[0].Name -ne 'CodexModeSwitcher') {
-        throw 'Release archive must contain exactly one CodexModeSwitcher/ root directory.'
+    if ($roots.Count -ne 1 -or $roots[0].Name -ne 'cdswitch') {
+        throw 'Release archive must contain exactly one cdswitch/ root directory.'
     }
     $payloadRoot = $roots[0].FullName
-    $payloadHelper = Join-Path $payloadRoot 'scripts/Payload.ps1'
+    $payloadHelper = Join-Path $PSScriptRoot 'Payload.ps1'
     if (-not [IO.File]::Exists($payloadHelper)) { throw 'Release archive is missing scripts/Payload.ps1.' }
     . $payloadHelper
     $payload = Assert-CodexModePayload -Root $payloadRoot
@@ -48,7 +48,7 @@ try {
             $relative -match '(^|[\\/])\.\.([\\/]|$)') {
             throw "Release manifest contains an unsafe path: $relative"
         }
-        [void]$listed.Add($relative)
+        if (!$listed.Add($relative)) { throw 'Duplicate manifest entry.' }
         $path = Join-Path $payloadRoot $relative
         if (-not [IO.File]::Exists($path)) { throw "Release manifest lists a missing file: $relative" }
         if ((Get-CodexModeFileHash -Path $path) -cne [string]$entry.sha256) {
@@ -58,7 +58,7 @@ try {
             throw "Release payload size mismatch: $relative"
         }
     }
-    foreach ($required in @($script:CodexModeRequiredFiles + @('src/CodexMode.psm1'))) {
+    foreach ($required in @($script:CodexModeRequiredFiles + @($script:CodexModeRequiredSourceFiles | ForEach-Object { "src/$_" }))) {
         if (-not $listed.Contains($required)) { throw "Release manifest does not cover required file: $required" }
     }
 

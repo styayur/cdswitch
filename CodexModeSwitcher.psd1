@@ -1,6 +1,6 @@
 @{
     RootModule = 'src/CodexMode.psm1'
-    ModuleVersion = '0.2.2'
+    ModuleVersion = '0.3.0'
     GUID = 'db72bd9c-e7a8-44be-9a4f-58c16d53e047'
     Author = 'styayur'
     Copyright = '(c) styayur. MIT License.'
@@ -14,7 +14,7 @@
     VariablesToExport = @()
     PrivateData = @{ PSData = @{
         Tags = @('Codex', 'Windows', 'PowerShell', 'Desktop')
-        LicenseUri = 'https://github.com/styayur/codex-mode-switcher/blob/main/LICENSE'
-        ProjectUri = 'https://github.com/styayur/codex-mode-switcher'
+        LicenseUri = 'https://github.com/styayur/cdswitch/blob/main/LICENSE'
+        ProjectUri = 'https://github.com/styayur/cdswitch'
     } }
 }

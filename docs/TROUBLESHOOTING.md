@@ -58,7 +58,7 @@ organization's supported mechanism and verify separately; never paste a key into
 
 ## Download and shortcut issues
 
-Download the complete `CodexModeSwitcher-<version>.zip` release archive, not an individual
+Download the complete `cdswitch-<version>.zip` release archive, not an individual
 script. Verify it against `SHA256SUMS.txt`, extract it and run `install.ps1 -Action Install`.
 Review sources and use Unblock-File for MOTW, as shown in
 [Windows integration](WINDOWS-INTEGRATION.md). The tool does not change ExecutionPolicy or
@@ -69,3 +69,7 @@ Profile installation refuses function/alias conflicts and edited owned blocks. U
 review the existing profile and its backup, and resolve the conflict manually. Uninstall
 from the original checkout before moving it; then install from the new location. A new
 PowerShell session loads the installed shortcut functions.
+
+## Launcher
+
+For AgentMissing, install the official executable and check PATH. GatewayOffline requires `StartGateway` or `magpie serve` in another terminal. For PortConflict, check the configured port and selected executable. Never terminate an unfamiliar process. After GatewayLost, pause work and inspect Magpie before retrying. ModelNotListed requires a case-exact catalog ID. For 429, wait or check provider quota.

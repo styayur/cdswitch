@@ -2,7 +2,7 @@
 
 The authoritative diagram is the marked Mermaid block below. [Back to README](../../README.md).
 It separates **Desktop Controller**, **Config Transaction**, and **Windows Application Activation**.
-This document describes the v0.2.1 implementation; it does not certify provider connectivity.
+This document describes the cdswitch implementation; it does not certify provider connectivity.
 
 ## Source map
 
@@ -40,7 +40,7 @@ This document describes the v0.2.1 implementation; it does not certify provider 
    process observation can establish LaunchVerified, never actual provider loading.
 
 Status, Diagnose and DryRun never enter the transaction. Launch is not supported for
-Init or Recover. No CLI invocation, daemon, network gateway, credential-store access,
+Init or Recover. The Desktop controller has no CLI invocation, daemon, network gateway, credential-store access,
 Desktop injection, process termination or internal App Server integration is present.
 
 ## State, preservation and recovery
@@ -109,6 +109,12 @@ verification workflow while replacing the graph and source map for the modular c
 <!-- architecture:overview:start -->
 ```mermaid
 flowchart TD
+  Launcher[Run.bat and cdswitch.ps1] --> Module
+  Launcher --> Agents[Child process launch options]
+  Launcher --> Probe[Check local listener and model catalog]
+  Probe --> Magpie[Optional Magpie gateway]
+  Agents --> Clients[Codex CLI or Claude Code]
+  Clients -->|Routed only| Magpie
   Module[PowerShell module or script] --> Command[PowerShell command]
   Module --> Integration[Optional integration manager: preview and ownership checks]
   Integration --> Native[Terminal fragments and Start Menu shortcuts]
