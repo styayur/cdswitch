@@ -4,13 +4,15 @@
 
 在 Windows 上切换 Codex Desktop 的原生 GPT 设置和一个已配置的自定义提供商。先运行 `Diagnose`，只读检查当前配置。
 
+`.\Run.bat ClaudeNative -Preset Focused -DryRun -Json` 预览 Claude 优化。Review 限制写入和命令。RTK 只在显式启用后添加会话钩子。按[配置说明](EFFICIENCY.md)将示例清单复制到安装目录外，核实模型、价格、授权、余额和能力，再运行 `.\Run.bat CodexRouted -Policy Adaptive -Inventory D:\Private\routes.json -Task Complex -DryRun -Json`。未知任务、安全审计、重构、发行和高风险任务只接受已验证的最高档路线。[CEB v1](../benchmarks/README.md) 暂无实测样本，费用估算与实际账单分开。
+
 [English README](../README.md) · [命令参考](USAGE.md) · [故障与恢复](TROUBLESHOOTING.md)
 
 适合已经有可用自定义 Provider、希望减少手工修改 `config.toml` 的用户。独立社区项目，非 OpenAI 或 DeepSeek 官方工具。**真实 Desktop Provider 端到端行为仍未验证**；观察到进程不代表配置或模型已加载。
 
 ## 快速开始
 
-需要 Windows、PowerShell 7.4+，以普通用户运行，无需管理员权限或 Codex CLI。请下载完整的 [`cdswitch-0.3.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.3.0) Release 压缩包，核对 `SHA256SUMS.txt`，解压后安装：
+需要 Windows、PowerShell 7.4+，以普通用户运行，无需管理员权限或 Codex CLI。请下载完整的 [`cdswitch-0.4.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.4.0) Release 压缩包，核对 `SHA256SUMS.txt`，解压后安装：
 
 ```powershell
 pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install

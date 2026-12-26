@@ -4,6 +4,8 @@ Launch Codex CLI or Claude Code on Windows. Choose native mode or an authorized 
 
 Double-click **Run.bat** after extraction. Run `.\Run.bat Status -Json` to inspect the environment or `.\Run.bat CodexNative -DryRun -Json` to preview a session. See [launcher options](docs/USAGE.md). Formerly Codex Mode Switcher, existing installs update in place.
 
+For optional [efficiency controls](docs/EFFICIENCY.md), preview `.\Run.bat ClaudeNative -Preset Focused -DryRun -Json`. Cost-aware routing requires a private, current inventory and a matching Magpie catalog. [CEB v1](benchmarks/README.md) measures completed work. No savings have been measured yet.
+
 [![CI](https://github.com/styayur/cdswitch/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/cdswitch/actions/workflows/ci.yml)
 [中文说明](docs/README.zh-CN.md) · [Releases](https://github.com/styayur/cdswitch/releases) · [Recovery](docs/TROUBLESHOOTING.md)
 
@@ -13,7 +15,7 @@ Double-click **Run.bat** after extraction. Run `.\Run.bat Status -Json` to inspe
 
 Use **Windows and PowerShell 7.4+**, as your normal user. No administrator access, Codex CLI or third-party runtime module is required.
 
-Download the complete [`cdswitch-0.3.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.3.0) release archive, verify it against `SHA256SUMS.txt`, extract it and install:
+Download the complete [`cdswitch-0.4.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.4.0) release archive, verify it against `SHA256SUMS.txt`, extract it and install:
 
 ```powershell
 pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install

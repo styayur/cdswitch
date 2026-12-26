@@ -110,6 +110,12 @@ verification workflow while replacing the graph and source map for the modular c
 ```mermaid
 flowchart TD
   Launcher[Run.bat and cdswitch.ps1] --> Module
+  Inventory[Private authorization and cost snapshot] --> Select[Filter and rank listed routes]
+  Probe --> Select
+  Select --> Agents
+  Agents --> Hook[Optional local RTK Bash hook]
+  Metrics[Paired CEB observations] --> Report[Offline aggregate]
+  Launcher --> Report
   Launcher --> Agents[Child process launch options]
   Launcher --> Probe[Check local listener and model catalog]
   Probe --> Magpie[Optional Magpie gateway]

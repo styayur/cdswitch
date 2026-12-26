@@ -94,6 +94,18 @@
       "anchors": [
         "Get-AgentStartInfo"
       ]
+    },
+    {
+      "path": "adapters/Efficiency.ps1",
+      "anchors": [
+        "Get-RouteSelection"
+      ]
+    },
+    {
+      "path": "benchmarks/Invoke-Ceb.ps1",
+      "anchors": [
+        "costPerSuccessUsd"
+      ]
     }
   ],
   "baseline_commit": "23ce1378926b1692f1d2014c7eb4eb8d6d5205b0",

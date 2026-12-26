@@ -1,0 +1,5 @@
+{
+  "catalog.py": "from pricing import total\n\ndef checkout(items):\n    return total(sum(items))\n",
+  "pricing.py": "def total(cents):\n    if cents > 1000:\n        return cents - 100\n    return cents\n",
+  "README.md": "Checkout accepts integer cents. Orders of at least 1000 cents receive a 100 cent discount. No tax. events.tsv is a historical ledger, with ID then amount in cents."
+}

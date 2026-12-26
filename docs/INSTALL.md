@@ -14,7 +14,7 @@ one file.
 3. Download `SHA256SUMS.txt` and `release-manifest.json`; verify the archive:
 
 ```powershell
-Get-FileHash .\cdswitch-0.3.0.zip -Algorithm SHA256
+Get-FileHash .\cdswitch-0.4.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

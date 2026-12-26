@@ -2,7 +2,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Mandatory)][ValidateSet('Install','Update','Uninstall')][string]$Action,
-    [Parameter(Mandatory)][ValidateSet('magpie')][string]$Tool,
+    [Parameter(Mandatory)][ValidateSet('magpie','rtk')][string]$Tool,
     [string]$Binary, [string]$Sha256,
     [string]$Directory = "$env:LOCALAPPDATA\Programs\cdswitch-tools"
 )

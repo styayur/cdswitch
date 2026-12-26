@@ -70,6 +70,10 @@ review the existing profile and its backup, and resolve the conflict manually. U
 from the original checkout before moving it; then install from the new location. A new
 PowerShell session loads the installed shortcut functions.
 
+## Efficiency
+
+RouteUnavailable means no entry met every constraint. Verify the catalog, USD rates, budget, expiry, allowed clients, task requirements and pinned destination. Keep verification flags false until confirmed. For RtkMissingOrUnsafePath, verify installation and use a simple absolute executable path. Omit optional flags to disable session settings. Missing CEB data prevents aggregation.
+
 ## Launcher
 
 For AgentMissing, install the official executable and check PATH. GatewayOffline requires `StartGateway` or `magpie serve` in another terminal. For PortConflict, check the configured port and selected executable. Never terminate an unfamiliar process. After GatewayLost, pause work and inspect Magpie before retrying. ModelNotListed requires a case-exact catalog ID. For 429, wait or check provider quota.

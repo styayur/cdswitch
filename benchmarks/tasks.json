@@ -1,0 +1,64 @@
+[
+  {
+    "id": "understand",
+    "prompt": "Trace checkout([700,500]) and explain its result without edits.",
+    "checks": [
+      "Identifies catalog.checkout -> pricing.total",
+      "Explains 1100 cents and discount"
+    ]
+  },
+  {
+    "id": "locate",
+    "prompt": "Locate the documented boundary defect and provide a failing example without edits.",
+    "checks": [
+      "Identifies pricing.total strict comparison",
+      "Shows 1000 yields 1000 instead of 900"
+    ]
+  },
+  {
+    "id": "repair",
+    "prompt": "Fix the boundary defect in pricing.py only.",
+    "checks": [
+      "total(999)==999",
+      "total(1000)==900",
+      "total(1001)==901",
+      "No other edits"
+    ]
+  },
+  {
+    "id": "multi",
+    "prompt": "Add optional keyword discount=100 to both checkout and total. Preserve the existing threshold behavior.",
+    "checks": [
+      "checkout([1200],discount=75)==1125",
+      "total(1200,discount=0)==1200",
+      "Default results unchanged including boundary"
+    ]
+  },
+  {
+    "id": "tests",
+    "prompt": "Add standard-library tests for the documented pricing behavior. Leave source unchanged.",
+    "checks": [
+      "Covers 999, 1000, 1001 cents",
+      "Fails only at 1000 on the original",
+      "Passes after the documented fix"
+    ]
+  },
+  {
+    "id": "refactor",
+    "prompt": "Extract a named, pure discount calculation in pricing.py without behavior changes.",
+    "checks": [
+      "Helper called by total",
+      "Preserves totals at 999, 1000 and 1001",
+      "No new dependencies"
+    ]
+  },
+  {
+    "id": "long",
+    "prompt": "Analyze events.tsv in full. Give row count, total amount in cents and IDs with the maximum amount, without edits.",
+    "checks": [
+      "Reports 6000 records",
+      "Reports 3701762 cents",
+      "IDs 399, 1636, 2873, 4110, 5347"
+    ]
+  }
+]
