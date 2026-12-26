@@ -112,3 +112,46 @@ Describe 'Windows identity discovery with synthetic inventory' {
         ('CodexMode.WindowsActivation' -as [type]) | Should -Not -BeNullOrEmpty
     }
 }
+
+Describe 'Current Windows Desktop package registrations' {
+    It 'prefers the main app only when both validated entries share a path' {
+        InModuleScope CodexMode {
+            Mock Get-WindowsDesktopInventory {
+                $family = 'OpenAI.Codex_2p2nqsd0c76g0'
+                [pscustomobject]@{ Complete=$true
+                    Registry=@([pscustomobject]@{Name='Codex CLI'; Publisher='OpenAI, Inc.'; DisplayIcon=''})
+                    Packages=@(foreach ($id in 'Skydive','App') {
+                        [pscustomobject]@{ Aumid="$family!$id"; PackageFamily=$family; Version='test'
+                            InstallLocation='C:\synthetic\package'; Executable='app/ChatGPT.exe' }
+                    })
+                }
+            }
+            Mock Test-WindowsGuiExecutable { $true }
+            (Get-DesktopIdentity).Aumid | Should -BeExactly 'OpenAI.Codex_2p2nqsd0c76g0!App'
+            (Get-DesktopIdentity -DesktopAppId 'OpenAI.Codex_2p2nqsd0c76g0!Skydive').Aumid |
+                Should -BeExactly 'OpenAI.Codex_2p2nqsd0c76g0!Skydive'
+        }
+    }
+    It 'refuses different paths even for the recognized pair' {
+        InModuleScope CodexMode {
+            Mock Get-WindowsDesktopInventory {
+                $family = 'OpenAI.Codex_2p2nqsd0c76g0'
+                [pscustomobject]@{ Complete=$true; Registry=@()
+                    Packages=@(foreach ($id in 'Skydive','App') {
+                        [pscustomobject]@{ Aumid="$family!$id"; PackageFamily=$family; Version='test'
+                            InstallLocation='C:\synthetic\package'; Executable="app/$id.exe" }
+                    })
+                }
+            }
+            Mock Test-WindowsGuiExecutable { $true }
+            (Get-DesktopIdentity).Reason | Should -Be 'MultipleDesktopCandidates'
+        }
+    }
+    It 'never substitutes a second result for incomplete inventory' {
+        InModuleScope CodexMode {
+            Mock Invoke-InventoryProbe { [pscustomobject]@{Complete=$false; Registry=@(); Packages=@()} }
+            (Get-DesktopIdentity).Reason | Should -Be 'InventoryIncomplete'
+            Should -Invoke Invoke-InventoryProbe -Times 1 -Exactly
+        }
+    }
+}

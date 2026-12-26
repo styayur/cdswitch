@@ -77,3 +77,7 @@ RouteUnavailable means no entry met every constraint. Verify the catalog, USD ra
 ## Launcher
 
 For AgentMissing, install the official executable and check PATH. GatewayOffline requires `StartGateway` or `magpie serve` in another terminal. For PortConflict, check the configured port and selected executable. Never terminate an unfamiliar process. After GatewayLost, pause work and inspect Magpie before retrying. ModelNotListed requires a case-exact catalog ID. For 429, wait or check provider quota.
+
+### Desktop identity
+
+PowerShell 7 runs the read-only Appx and StartLayout probe first. Missing commands can use the Windows PowerShell bridge. Incomplete inventory still blocks writes. The official App and Skydive entries may share the same registered GUI. Only that exact pair defaults to App. Review other ambiguous registrations and use the original Desktop command's explicit selector when appropriate. Do not relax execution policy to force a switch.
