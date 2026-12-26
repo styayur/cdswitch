@@ -13,10 +13,10 @@ and review the source. Do not download only `codex-mode.ps1`; the entry point de
 whole `src/` tree.
 
 ```powershell
-Get-FileHash .\cdswitch-0.3.0.zip -Algorithm SHA256
+Get-FileHash .\cdswitch-0.4.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 # Compare the complete hash for the exact filename; stop on mismatch.
-Expand-Archive .\cdswitch-0.3.0.zip -DestinationPath .
+Expand-Archive .\cdswitch-0.4.0.zip -DestinationPath .
 pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
 Import-Module "$env:LOCALAPPDATA\Programs\cdswitch\CodexModeSwitcher.psd1"
 Get-Command -Module CodexModeSwitcher

@@ -30,8 +30,11 @@ Describe 'Release payload validation' {
             Copy-Item -LiteralPath $source -Destination $destination
         }
         $version = (Import-PowerShellDataFile (Join-Path $script:Root 'CodexModeSwitcher.psd1')).ModuleVersion
-        $manifest = Get-CodexModePayloadManifest -Root $payloadRoot -Version $version
         $manifestPath = Join-Path $payloadRoot 'release-manifest.json'
+        # Public ZIPs and upgrade inputs already include a previous manifest.
+        [IO.File]::WriteAllText($manifestPath, '{"version":"previous"}')
+        $manifest = Get-CodexModePayloadManifest -Root $payloadRoot -Version $version
+        $manifest.files.path | Should -Not -Contain 'release-manifest.json'
         [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 12), [Text.UTF8Encoding]::new($false))
         $archive = Join-Path $TestDrive 'cdswitch-test.zip'
         Compress-Archive -LiteralPath $payloadRoot -DestinationPath $archive
@@ -39,6 +42,11 @@ Describe 'Release payload validation' {
         $checksums = Join-Path $TestDrive 'SHA256SUMS.txt'
         [IO.File]::WriteAllText($checksums, "$hash  $([IO.Path]::GetFileName($archive))`n", [Text.UTF8Encoding]::new($false))
         { & $script:TestRelease -Archive $archive -ChecksumFile $checksums -ManifestFile $manifestPath -ErrorAction Stop } | Should -Not -Throw
+
+        $otherManifest = Join-Path $TestDrive 'other.json'
+        [IO.File]::WriteAllText($otherManifest, '{}')
+        { & $script:TestRelease -Archive $archive -ManifestFile $otherManifest -SkipModuleCheck } |
+            Should -Throw '*does not match the supplied manifest*'
 
         $tampered = Join-Path $payloadRoot 'src/CodexMode.psm1'
         [IO.File]::AppendAllText($tampered, "`n# tampered`n")

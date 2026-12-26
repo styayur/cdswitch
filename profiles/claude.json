@@ -1,0 +1,12 @@
+{
+  "Focused": {
+    "effort": "medium",
+    "toolSearch": "auto:5",
+    "context": "Read relevant files on demand. Use short summaries for repeated tool results. Preserve test failures, decisions and paths when compacting."
+  },
+  "Review": {
+    "effort": "high",
+    "toolSearch": "true",
+    "context": "Inspect code without edits. Report findings with paths and evidence. Keep decisions and unresolved risks in compaction summaries."
+  }
+}

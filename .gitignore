@@ -36,6 +36,8 @@ log/
 logs/
 *.log
 *.jsonl
+*.metrics.json
+routes.private.json
 sessions/
 archived_sessions/
 TestResults*

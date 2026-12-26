@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-26 — Efficiency
+
+- Add opt-in Claude Code Focused and Review presets, effort, research agent, project selection, deferred MCP, skills control and session-only compaction and RTK hooks.
+- Rank eligible Magpie routes for Economy, Balanced, Frontier and Adaptive with conservative defaults for high-risk work. Keep Native independent.
+- Add paired CEB v1 fixture preparation, measurement validation, cost per successful task and optional historical usage display.
+- Regenerating a manifest from an extracted release no longer includes the stale manifest hash. Verify the embedded manifest against the published copy. Installer receipts still cover the final manifest bytes.
+- Extend offline tool management to RTK OSS. Retain v0.3 and older installation identities. No live billing benefit is claimed.
+
 ## [0.3.0] - 2026-12-26 — Convergence
 
 - Rename to cdswitch, add Run.bat, session previews, child-only native and routed sessions, Magpie manager and gateway discovery.

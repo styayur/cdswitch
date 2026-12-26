@@ -76,3 +76,7 @@ are not deleted by uninstall-all; the legacy PowerShell profile block is managed
 ## Launcher trust boundary
 
 Trust the local PATH, application directories, project and gateway. Versions explicitly runs installed tools. Catalog probes disable proxies and redirects, cap response size and check listener identity. Paths cannot authenticate local servers against attackers or prevent port reuse. Catalog IDs are private metadata. Clients inherit user environment, settings and hooks. Review upstream telemetry, updates, plugins and storage before use.
+
+## Session efficiency
+
+Route snapshots are private operator input. Protect them from untrusted edits and keep them outside the install directory. No hook runs at import. A session using RTK delegates Bash command handling to a trusted local executable. Treat starter presets as convenience controls under client policy. Do not assume a sandbox, hard spending cap or automatic provider verification. Keep benchmark workspaces separate from evaluation evidence.

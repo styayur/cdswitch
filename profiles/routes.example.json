@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "currency": "USD",
+  "expiresUtc": "2020-01-01T00:00:00Z",
+  "routes": [
+    {
+      "id": "group/example-1",
+      "clients": [
+        "Codex",
+        "Claude"
+      ],
+      "authorized": false,
+      "available": false,
+      "verified": false,
+      "pinned": false,
+      "tier": 1,
+      "tools": true,
+      "image": false,
+      "reasoning": false,
+      "context": 32000,
+      "remainingUsd": 0,
+      "input": 1,
+      "output": 4,
+      "cached": 0.1,
+      "cacheFraction": 0,
+      "retryFraction": 0,
+      "upgradeUsd": 0
+    },
+    {
+      "id": "group/example-2",
+      "clients": [
+        "Codex",
+        "Claude"
+      ],
+      "authorized": false,
+      "available": false,
+      "verified": false,
+      "pinned": false,
+      "tier": 2,
+      "tools": true,
+      "image": false,
+      "reasoning": true,
+      "context": 64000,
+      "remainingUsd": 0,
+      "input": 2,
+      "output": 8,
+      "cached": 0.2,
+      "cacheFraction": 0,
+      "retryFraction": 0,
+      "upgradeUsd": 0
+    },
+    {
+      "id": "group/example-3",
+      "clients": [
+        "Codex",
+        "Claude"
+      ],
+      "authorized": false,
+      "available": false,
+      "verified": false,
+      "pinned": false,
+      "tier": 3,
+      "tools": true,
+      "image": true,
+      "reasoning": true,
+      "context": 128000,
+      "remainingUsd": 0,
+      "input": 3,
+      "output": 12,
+      "cached": 0.30000000000000004,
+      "cacheFraction": 0,
+      "retryFraction": 0,
+      "upgradeUsd": 0
+    }
+  ]
+}

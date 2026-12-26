@@ -1,5 +1,7 @@
 # cdswitch launcher
 
+See [efficiency controls](EFFICIENCY.md) for task-based routing, optional Claude settings and RTK. `Run.bat Status -UsageDirectory D:\CEB\pair1 -UsageAgent Codex -Policy Adaptive -Json` shows historical [CEB](../benchmarks/README.md) results from a completed pair. Live usage remains unknown.
+
 Use PowerShell 7.4+ on Windows. No arguments opens the menu in an interactive console. Redirected input defaults to Status. CLI launches use the current directory.
 
 | Run.bat argument | Behavior |

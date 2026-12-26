@@ -1,5 +1,25 @@
+function Get-AgentVersion([string]$Path) {
+    $info = [Diagnostics.ProcessStartInfo]::new($Path)
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $info.ArgumentList.Add('--version')
+    $child = $null
+    try {
+        $child = [Diagnostics.Process]::Start($info)
+        $stdout = $child.StandardOutput.ReadToEndAsync()
+        $stderr = $child.StandardError.ReadToEndAsync()
+        if (!$child.WaitForExit(15000) -or !$stdout.Wait(1000) -or !$stderr.Wait(1000)) { return 'Timeout' }
+        if ($child.ExitCode -eq 0 -and $stdout.Result -match '\b\d+\.\d+\.\d+\b') { return $Matches[0] }
+        return 'Invalid'
+    } catch { return 'Invalid' }
+    finally { if ($child) { $child.Dispose() } }
+}
+
 function Get-AgentStartInfo([string]$Agent, [string]$Path, [string]$Route, [int]$Port) {
-    $start = [Diagnostics.ProcessStartInfo]::new($Path)
+    $start = [Diagnostics.ProcessStartInfo]::new()
+    $start.FileName = $Path
     $start.UseShellExecute = $false
     $start.WorkingDirectory = (Get-Location).ProviderPath
     $url = "http://127.0.0.1:$Port"
@@ -30,16 +50,20 @@ function Get-AgentStartInfo([string]$Agent, [string]$Path, [string]$Route, [int]
 }
 
 function Invoke-AgentProcess($StartInfo, [int]$Port, [bool]$Routed) {
+    if ($Routed) {
+        $owner = Get-GatewayOwner $Port
+        if ($owner -is [string]) { throw 'GatewayLost' }
+    }
     $client = [Diagnostics.Process]::Start($StartInfo)
     $lost = $false
     try {
         while (!$client.WaitForExit(3000)) {
-            if ($Routed -and !$lost -and (Get-GatewayOwner $Port) -is [string]) {
+            if ($Routed -and !$lost -and (Get-GatewayOwner $Port) -ne $owner) {
                 $lost = $true
                 Write-Warning 'Gateway lost. Pause the client and inspect Magpie. No automatic fallback.'
             }
         }
-        if ($Routed -and ($lost -or (Get-GatewayState $Port).State -ne 'Ready')) { throw 'GatewayLost' }
+        if ($Routed -and ($lost -or (Get-GatewayOwner $Port) -ne $owner -or (Get-GatewayState $Port).State -ne 'Ready')) { throw 'GatewayLost' }
         return $client.ExitCode
     } finally { $client.Dispose() }
 }

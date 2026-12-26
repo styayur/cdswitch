@@ -6,6 +6,14 @@ $script:CodexModeProduct = 'cdswitch'
 $script:CodexModeRequiredFiles = @(
     'Run.bat'
     'cdswitch.ps1'
+    'adapters/Efficiency.ps1'
+    'profiles/claude.json'
+    'profiles/routes.example.json'
+    'benchmarks/Invoke-Ceb.ps1'
+    'benchmarks/source.json'
+    'benchmarks/tasks.json'
+    'benchmarks/README.md'
+    'docs/EFFICIENCY.md'
     'adapters/Clients.ps1'
     'adapters/Magpie.ps1'
     'scripts/Manage-Tool.ps1'
@@ -115,6 +123,9 @@ function Get-CodexModePayloadManifest {
     )
     $rootFull = [IO.Path]::GetFullPath($Root)
     $entries = foreach ($relative in @(Get-CodexModePayloadFile -Root $rootFull)) {
+        # A rebuilt manifest replaces the input manifest. The external checksum
+        # and the independently generated installer receipt cover its final bytes.
+        if ($relative -eq 'release-manifest.json') { continue }
         $path = Join-Path $rootFull $relative
         [ordered]@{
             path = $relative
