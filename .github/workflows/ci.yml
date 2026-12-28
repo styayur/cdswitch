@@ -33,3 +33,11 @@ jobs:
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'cdswitch-release'
           ./scripts/Build-Release.ps1 -OutputDirectory $output -Json
+          Copy-Item -LiteralPath $output -Destination cdswitch-release -Recurse -ErrorAction Stop
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: cdswitch-release
+          inputs: |
+            scripts/Build-Release.ps1
+            LICENSE
+            cdswitch.ps1
