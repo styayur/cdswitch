@@ -2,7 +2,7 @@
 
 Launch Codex CLI or Claude Code on Windows. Choose native mode or an authorized model on a local Magpie gateway. Codex Desktop keeps the original guarded switch between GPT and one saved custom provider.
 
-Double-click **Run.bat** after extraction. Run `.\Run.bat Status -Json` to inspect the environment or `.\Run.bat CodexNative -DryRun -Json` to preview a session. See [launcher options](docs/USAGE.md). Formerly Codex Mode Switcher, existing installs update in place.
+Download [cdswitch-0.4.0.zip and SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0). Check the archive, extract it and double-click **Run.bat**. Run `.\Run.bat Status -Json` to inspect the environment or `.\Run.bat CodexNative -DryRun -Json` to preview a session. See [launcher options](docs/USAGE.md). Formerly Codex Mode Switcher, existing installs update in place.
 
 For optional [efficiency controls](docs/EFFICIENCY.md), preview `.\Run.bat ClaudeNative -Preset Focused -DryRun -Json`. Cost-aware routing requires a private, current inventory and a matching Magpie catalog. [CEB v1](benchmarks/README.md) measures completed work. No savings have been measured yet.
 
