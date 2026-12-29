@@ -97,7 +97,7 @@ identity records private. `IsolationConfigRequired` in this first read-only repo
 means that the live operation still needs a binding.
 
 ```powershell
-$candidate = 'C:\work\codex-mode-switcher'
+$candidate = (Get-Location).Path  # Run from the candidate checkout
 $evidence = 'C:\msix-evidence'
 New-Item -ItemType Directory -Path $evidence -Force | Out-Null
 $commit = git -C $candidate rev-parse HEAD

@@ -1,6 +1,6 @@
 # cdswitch 中文说明
 
-解压后双击 **Run.bat**。`.\Run.bat Status -Json` 检查环境，`.\Run.bat CodexNative -DryRun -Json` 预览启动。Codex CLI 与 Claude Code 可选择原生模式或本地 Magpie，例如 `.\Run.bat CodexRouted -Model group/code`。需要已安装的客户端和已授权的目录项目。退出后选原生模式即可去除启动参数。Desktop 沿用独立事务控制器。旧目录保留安装收据时使用 Update 原地升级。
+在 Windows 上使用 PowerShell 7.4 或更新版本。下载 [cdswitch-0.4.0.zip 和 SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0)，核对校验值，解压后双击 **Run.bat**。`.\Run.bat Status -Json` 检查环境，`.\Run.bat CodexNative -DryRun -Json` 预览启动。Codex CLI 与 Claude Code 可选择原生模式或本地 Magpie，例如 `.\Run.bat CodexRouted -Model group/code`。需要已安装的客户端和已授权的目录项目。退出后选原生模式即可去除启动参数。Desktop 沿用独立事务控制器。旧目录保留安装收据时使用 Update 原地升级。
 
 在 Windows 上切换 Codex Desktop 的原生 GPT 设置和一个已配置的自定义提供商。先运行 `Diagnose`，只读检查当前配置。
 
