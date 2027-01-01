@@ -1,10 +1,14 @@
 # cdswitch 中文说明
 
-在 Windows 上使用 PowerShell 7.4 或更新版本。下载 [cdswitch-0.4.0.zip 和 SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0)，核对校验值，解压后双击 **Run.bat**。`.\Run.bat Status -Json` 检查环境，`.\Run.bat CodexNative -DryRun -Json` 预览启动。Codex CLI 与 Claude Code 可选择原生模式或本地 Magpie，例如 `.\Run.bat CodexRouted -Model group/code`。需要已安装的客户端和已授权的目录项目。退出后选原生模式即可去除启动参数。Desktop 沿用独立事务控制器。旧目录保留安装收据时使用 Update 原地升级。
+在 Windows 上启动 Codex CLI 或 Claude Code，可直接运行客户端，也可以通过本机 Magpie 使用已获授权的模型。还可单独切换 Codex Desktop 的原生 GPT 设置和一个已保存的自定义提供商。
 
-在 Windows 上切换 Codex Desktop 的原生 GPT 设置和一个已配置的自定义提供商。先运行 `Diagnose`，只读检查当前配置。
+请以普通用户身份使用 PowerShell 7.4 或更高版本。下载 [cdswitch-0.4.0.zip 和 SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0)，[核对校验值](INSTALL.md#download)后解压。在解压出的 `cdswitch` 目录打开 PowerShell，运行 `.\Run.bat Status -Json` 检查已安装的客户端，或用 `.\Run.bat CodexNative -DryRun -Json` 预览启动参数。
 
-`.\Run.bat ClaudeNative -Preset Focused -DryRun -Json` 预览 Claude 优化。Review 限制写入和命令。RTK 只在显式启用后添加会话钩子。按[配置说明](EFFICIENCY.md)将示例清单复制到安装目录外，核实模型、价格、授权、余额和能力，再运行 `.\Run.bat CodexRouted -Policy Adaptive -Inventory D:\Private\routes.json -Task Complex -DryRun -Json`。未知任务、安全审计、重构、发行和高风险任务只接受已验证的最高档路线。[CEB v1](../benchmarks/README.md) 暂无实测样本，费用估算与实际账单分开。
+启动前请先安装相应客户端。使用 Magpie 时，模型还须列在本机目录中，例如 `.\Run.bat CodexRouted -Model group/code`。退出后选择原生模式即可去除 cdswitch 附加的启动参数。单独切换 Desktop 无需安装这两个命令行客户端。
+
+双击 **Run.bat** 可打开交互菜单。切换 Desktop 模式前，请完成或停止相关任务并退出 Desktop。选择 **Desktop Native** 或 **Desktop Saved** 并输入 `APPLY` 确认后，程序会尝试启动 Desktop。如只想更改配置，请使用下方的[脚本命令](#保存与切换)。
+
+`.\Run.bat ClaudeNative -Preset Focused -DryRun -Json` 预览 Claude 优化。Review 限制写入和命令。RTK 只在显式启用后添加会话钩子。按[配置说明](EFFICIENCY.md)将示例清单复制到安装目录外，核实模型、价格、授权、余额和能力，再运行 `.\Run.bat CodexRouted -Policy Adaptive -Inventory "$env:USERPROFILE\routes.json" -Task Complex -DryRun -Json`。未知任务、安全审计、重构、发行和高风险任务只接受已验证的最高档路线。[CEB v1](../benchmarks/README.md) 暂无实测样本，费用估算与实际账单分开。
 
 [English README](../README.md) · [命令参考](USAGE.md) · [故障与恢复](TROUBLESHOOTING.md)
 
@@ -12,13 +16,16 @@
 
 ## 快速开始
 
-需要 Windows、PowerShell 7.4+，以普通用户运行，无需管理员权限或 Codex CLI。请下载完整的 [`cdswitch-0.4.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.4.0) Release 压缩包，核对 `SHA256SUMS.txt`，解压后安装：
+首次安装 Desktop 切换工具时，在解压出的 `cdswitch` 目录运行以下命令。已安装 Codex Mode Switcher 且保留安装收据的用户，请按[更新说明](INSTALL.md#update)原地升级。
 
 ```powershell
-pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
-& "$env:LOCALAPPDATA\Programs\cdswitch\codex-mode.ps1" Diagnose -Json
-pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Verify
+pwsh -NoProfile -File .\install.ps1 -Action Install
+pwsh -NoProfile -File .\install.ps1 -Action Verify
+Set-Location "$env:LOCALAPPDATA\Programs\cdswitch"
+.\codex-mode.ps1 Diagnose -Json
 ```
+
+下文的示例均在安装目录运行。自定义安装或从旧版升级时，请切换到实际安装目录。
 
 安装器把入口脚本和完整模块部署到 `%LOCALAPPDATA%\Programs\cdswitch`，不把
 `CODEX_HOME` 当作程序目录，也不会改动已有配置、认证、会话、状态或备份。v0.1.0/v0.2.0

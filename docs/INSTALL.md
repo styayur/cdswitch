@@ -18,14 +18,18 @@ Get-FileHash .\cdswitch-0.4.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
-4. Extract the archive. The extracted folder must contain `install.ps1`, `codex-mode.ps1`,
+4. Extract the archive. The `cdswitch` folder must contain `install.ps1`, `codex-mode.ps1`,
    `CodexModeSwitcher.psd1` and `src/CodexMode.psm1`.
+5. If Windows marks downloaded files as blocked, review them and follow the
+   [Windows integration guide](WINDOWS-INTEGRATION.md#install-and-import-the-module).
+
+Run the installer examples in this guide from the directory **containing** the
+extracted `cdswitch` folder. If you're already inside that folder, use
+`.\install.ps1` in place of `.\cdswitch\install.ps1`.
 
 There is deliberately no standalone `codex-mode.ps1` release asset. `release-manifest.json`
 lists the SHA-256 and size of every payload file; CI and `scripts/Test-Release.ps1` reject an
 archive missing the module, entry point, installer or manifest coverage.
-5. If Windows marks downloaded files as blocked, review them and use `Unblock-File` as
-   described in [Windows integration](WINDOWS-INTEGRATION.md#install-and-import-the-module).
 
 ## Install
 

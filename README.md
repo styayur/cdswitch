@@ -2,7 +2,11 @@
 
 Launch Codex CLI or Claude Code on Windows. Choose native mode or an authorized model on a local Magpie gateway. Codex Desktop keeps the original guarded switch between GPT and one saved custom provider.
 
-Download [cdswitch-0.4.0.zip and SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0). Check the archive, extract it and double-click **Run.bat**. Run `.\Run.bat Status -Json` to inspect the environment or `.\Run.bat CodexNative -DryRun -Json` to preview a session. See [launcher options](docs/USAGE.md). Formerly Codex Mode Switcher, existing installs update in place.
+Use **Windows and PowerShell 7.4+** as a regular user. Download [cdswitch-0.4.0.zip and SHA256SUMS.txt](https://github.com/styayur/cdswitch/releases/tag/v0.4.0). [Verify the ZIP](docs/INSTALL.md#download), then extract it. Open the extracted `cdswitch` folder in PowerShell and run `.\Run.bat Status -Json` to check which clients are installed. To preview a Codex session, run `.\Run.bat CodexNative -DryRun -Json`.
+
+Install the client you want to launch. Magpie routing also requires an authorized model in the local catalog. See [launcher options](docs/USAGE.md). You can switch Desktop providers without installing either CLI.
+
+Double-click **Run.bat** for the interactive menu. Finish or stop active tasks and close Desktop before selecting a Desktop mode. **Desktop Native** and **Desktop Saved** request a Desktop launch after you confirm with `APPLY`. For a configuration-only switch, use the [script commands](#save-and-switch) below.
 
 For optional [efficiency controls](docs/EFFICIENCY.md), preview `.\Run.bat ClaudeNative -Preset Focused -DryRun -Json`. Cost-aware routing requires a private, current inventory and a matching Magpie catalog. [CEB v1](benchmarks/README.md) measures completed work. No savings have been measured yet.
 
@@ -13,14 +17,16 @@ For optional [efficiency controls](docs/EFFICIENCY.md), preview `.\Run.bat Claud
 
 ## Quick start
 
-Use **Windows and PowerShell 7.4+**, as your normal user. No administrator access, Codex CLI or third-party runtime module is required.
-
-Download the complete [`cdswitch-0.4.0.zip`](https://github.com/styayur/cdswitch/releases/tag/v0.4.0) release archive, verify it against `SHA256SUMS.txt`, extract it and install:
+For a new Desktop controller installation, run these commands from the extracted `cdswitch` folder. If you already have a Codex Mode Switcher installation with an installation receipt, [update it in place](docs/INSTALL.md#update).
 
 ```powershell
-pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
-& "$env:LOCALAPPDATA\Programs\cdswitch\codex-mode.ps1" Diagnose -Json
+pwsh -NoProfile -File .\install.ps1 -Action Install
+pwsh -NoProfile -File .\install.ps1 -Action Verify
+Set-Location "$env:LOCALAPPDATA\Programs\cdswitch"
+.\codex-mode.ps1 Diagnose -Json
 ```
+
+The remaining examples assume you're in the installed program directory. Use your actual path if you chose a custom location or updated an older installation.
 
 The installer deploys the entry script and the complete module to
 `%LOCALAPPDATA%\Programs\cdswitch`. It does not use `CODEX_HOME` as a program
