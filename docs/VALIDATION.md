@@ -29,6 +29,7 @@ fresh live ChatGPT or DeepSeek inference test. Supplied historical diagnostics a
 described separately in CHANGELOG.md. The current protocol requirements and precedence
 limitations are documented in the README.
 
-The [CI workflow](https://github.com/styayur/codex-mode-switcher/actions/workflows/ci.yml)
-runs syntax, lint and the same Pester suite on Windows. Check the successful run for the
-tag's commit rather than assuming this local record proves remote CI execution.
+The [v0.1.0 workflow](https://github.com/styayur/cdswitch/blob/v0.1.0/.github/workflows/ci.yml)
+defined Windows syntax, lint and Pester checks for that release. This local record does
+not establish their CI result. For later revisions, check the [workflow runs](https://github.com/styayur/cdswitch/actions/workflows/ci.yml)
+for the specific commit.

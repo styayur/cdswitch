@@ -105,10 +105,6 @@ outstanding, and this change does not terminate a running Codex task to manufact
 - Real Windows MSIX discovery was observed read-only. Actual MSIX/Win32 launch, new-task
   provider selection and credential environment E2E remain unverified in the integration release.
 
-[0.2.0]: https://github.com/styayur/codex-mode-switcher/compare/main...feat/desktop-controller-v0.2.0
-[0.2.1]: https://github.com/styayur/codex-mode-switcher/releases/tag/v0.2.1
-[0.2.2]: https://github.com/styayur/codex-mode-switcher/releases/tag/v0.2.2
-
 ## [0.1.0] - 2026-10-04
 
 ### Added
@@ -149,4 +145,8 @@ These are historical single-environment observations. The raw log does not demon
 a live DeepSeek inference request, a DeepSeek restore, or Toggle. Restoration and Toggle
 are covered by the release's isolated regression suite, not by claims of live API testing.
 
-[0.1.0]: https://github.com/styayur/codex-mode-switcher/releases/tag/v0.1.0
+[0.4.0]: https://github.com/styayur/cdswitch/releases/tag/v0.4.0
+[0.3.0]: https://github.com/styayur/cdswitch/releases/tag/v0.3.0
+[0.2.2]: https://github.com/styayur/cdswitch/releases/tag/v0.2.2
+[0.2.1]: https://github.com/styayur/cdswitch/releases/tag/v0.2.1
+[0.1.0]: https://github.com/styayur/cdswitch/releases/tag/v0.1.0

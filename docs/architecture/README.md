@@ -8,7 +8,8 @@ This document describes the cdswitch implementation; it does not certify provide
 
 | Component | Responsibility | Source |
 | --- | --- | --- |
-| Public entry | Parameters, human/JSON/object output, sanitized nonzero failures | [codex-mode.ps1](../../codex-mode.ps1) |
+| Client launcher | Native and routed sessions, previews and model selection | [cdswitch.ps1](../../cdswitch.ps1), [route selection](../../adapters/Efficiency.ps1), [Magpie](../../adapters/Magpie.ps1) |
+| Desktop entry | Parameters, human/JSON/object output, sanitized nonzero failures | [codex-mode.ps1](../../codex-mode.ps1) |
 | Controller | Preflight, safe-exit coordination, transaction and opt-in launch | [Controller.ps1](../../src/Controller.ps1) |
 | Config | Conservative, case-sensitive TOML fragment editing | [Config.ps1](../../src/Config.ps1) |
 | State | Legacy custom state, native GPT selection, immutable switch plan | [State.ps1](../../src/State.ps1) |
@@ -22,7 +23,7 @@ This document describes the cdswitch implementation; it does not certify provide
 | Windows integration | Preview, fixed artifact targets, ownership/hash checks and conditional recovery | [Integration.ps1](../../src/Integration.ps1) |
 | Optional toast | Allowlisted outcomes, isolated bounded helper | [Notification.ps1](../../src/Notification.ps1) |
 
-## Control and data flow
+## Desktop control and data flow
 
 1. Read only `config.toml` and this tool's two state files; validate the supported shape.
    Compute desired bytes and original hashes before creating any files.
@@ -35,13 +36,18 @@ This document describes the cdswitch implementation; it does not certify provide
    original snapshots and Desktop state; replace affected files atomically and verify them.
 5. **Commit point:** persist a verified Committed journal after file verification.
    Release the lock. All failures beyond this point retain the committed selection.
-6. Only with `-Launch`, recheck Desktop identity/state and expected committed file hashes,
+6. For a launch request, recheck Desktop identity/state and expected committed file hashes,
    then activate MSIX by AUMID or Win32 by its validated signed GUI executable. A bounded
    process observation can establish LaunchVerified, never actual provider loading.
 
-Status, Diagnose and DryRun never enter the transaction. Launch is not supported for
-Init or Recover. The Desktop controller has no CLI invocation, daemon, network gateway, credential-store access,
-Desktop injection, process termination or internal App Server integration is present.
+The script requires `-Launch`. The module's `Start-CodexMode` requests a launch
+unless you pass `-ConfigurationOnly`. Status, Diagnose and DryRun skip the
+transaction. Init and Recover do not support launch.
+
+The Desktop controller does not invoke a CLI, start a daemon or gateway, read
+the credential store, inject code into Desktop, stop Desktop or use internal
+App Server interfaces. The separate client launcher can start a CLI and
+optionally start Magpie.
 
 ## State, preservation and recovery
 
