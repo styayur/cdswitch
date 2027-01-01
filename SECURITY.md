@@ -27,7 +27,10 @@ a commit alone does not revoke access.
 - Windows discovery inspects package/Start-menu metadata, uninstall registration and process
   executable identity. It does not collect process command lines. Win32 validation checks
   Authenticode identity and the GUI PE subsystem before launch.
-- Desktop is activated only with explicit Launch. No forced exit, task cancellation,
+- The `codex-mode.ps1` script requires `-Launch` to start Desktop. The `Start-CodexMode`
+  function requests a launch by default unless you pass `-ConfigurationOnly`. The interactive
+  menu's Desktop Native and Desktop Saved choices request a launch after you confirm with
+  `APPLY`. A dry run never launches Desktop. No forced exit, task cancellation,
   process injection or undocumented application API. Only the controller-owned hidden
   read-only inventory probe can be terminated after its own timeout.
 - Keys belong in environment-backed configuration or credential management. Literal secrets

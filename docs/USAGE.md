@@ -23,7 +23,7 @@ Download a Windows CLI asset from [official releases](https://github.com/yetone/
 
 Authorize providers directly in Magpie and use its [catalog and group controls](https://github.com/yetone/magpie/blob/main/docs/reference.md). No credential import or client takeover is needed. Only a matching loopback listener and `/v1/models` catalog are accepted. The adapter uses a public loopback placeholder. Authenticated remote gateways are unsupported. Use only authorized APIs. [Anthropic supports Claude models through gateways](https://code.claude.com/docs/en/llm-gateway). Check a fresh task against provider usage and request evidence. Keep private logs outside this repository.
 
-[Codex](https://developers.openai.com/codex/config-reference/) uses Responses with per-process overrides. [Claude Code](https://code.claude.com/docs/en/cli-reference) uses a child-only base URL and model. Exit and choose Native to remove cdswitch overrides. Review independent client settings, project policy and upstream takeover before asserting native connectivity. Desktop uses the saved provider workflow below.
+[Codex](https://developers.openai.com/codex/config-reference/) uses Responses with per-process overrides. [Claude Code](https://code.claude.com/docs/en/cli-reference) uses a child-only base URL and model. Exit and choose Native to remove cdswitch overrides. Review independent client settings, project policy and upstream takeover before asserting native connectivity. In the interactive menu, **Desktop Native** and **Desktop Saved** request a launch when you confirm with `APPLY`. For a configuration-only switch, follow the script examples below.
 
 # Commands and compatibility
 
@@ -40,8 +40,10 @@ Authorize providers directly in Magpie and use its [catalog and group controls](
 | `Toggle` | GPT/default → saved provider; custom provider → GPT. |
 | `Recover -TransactionId <id>` | Restore an interrupted, uncommitted transaction when recorded hashes and backups still match. |
 
-All mutations stop if Desktop is running or its identity/state is unknown. Without
-`-Launch`, commands only change local configuration. Missing Desktop does not block
+All mutations stop if Desktop is running or its identity/state is unknown. The
+`codex-mode.ps1` script requires `-Launch` to start Desktop. The module function
+`Start-CodexMode` requests a launch by default. Pass `-ConfigurationOnly` to
+that function to switch without launching. Missing Desktop does not block
 configuration-only use when discovery is reliable. MCP, sandbox, projects and unrelated
 provider settings are preserved. Only one saved custom provider is managed.
 
@@ -113,5 +115,5 @@ environment for Windows-brokered MSIX activation. See OpenAI's
   Unrelated TOML is preserved, not fully parsed; start from valid configuration.
 - Each file replacement is atomic on supported filesystems. A multi-file transaction uses
   a recovery journal, not a filesystem-wide atomic commit. Linked/reparse paths are refused.
-- The scripts are unsigned. Windows PowerShell 5.1 is used only as the inbox Appx discovery
-  bridge; users run the controller with PowerShell 7.4+.
+- The scripts are unsigned. Run the controller with PowerShell 7.4+. It uses
+  Windows PowerShell for Appx discovery and optional toast notifications.
