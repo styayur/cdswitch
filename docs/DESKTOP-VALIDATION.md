@@ -2,6 +2,7 @@
 
 Review date: **2026-10-11**. Base: stable main **23ce137**. Branch:
 `feat/desktop-controller-v0.2.0`. This is a development/PR record, not release certification.
+The controller shipped in [v0.2.1](../CHANGELOG.md#desktop-controller-baseline-included-in-021).
 Historical v0.1.0 evidence remains in [VALIDATION.md](VALIDATION.md) and the changelog.
 
 ## Baseline audit
@@ -45,8 +46,8 @@ After that adjustment, the controller again reported Installed/MSIX and Running 
 reliable registered-manifest identity. ProviderLoaded correctly remained NotVerified.
 
 **Not performed:** changing the host's real config, stopping tasks, closing Desktop,
-activating Desktop, or making a new provider inference request. This engineering session
-itself runs in Desktop; disrupting it would not be a safe acceptance test.
+activating Desktop, or making a new provider inference request. The audit ran inside
+Desktop, so a live switch would have interrupted the audit session.
 
 ## Evidence and conservative decisions
 
@@ -87,7 +88,7 @@ The PR's Actions runs are the authoritative CI record for its exact commit.
 
 Local checks on 2026-10-11: the full syntax/lint run passed with **88/88 Pester tests**
 (zero failures/skips). A subsequently added quoted-profile regression passed separately,
-bringing the current suite to **89 scenarios**. Updated source/test lint passed. The final
+bringing the suite at that point to **89 scenarios**. Updated source/test lint passed. The final
 discovery suite was also rerun after its final changes. The PR runs the complete Windows CI.
 Mermaid light/dark rendering and deterministic repeat passed, as did checks of 8 source files
 and 29 local documentation references. TruffleHog 3.97.9 reported zero findings for the
@@ -101,7 +102,7 @@ separate test identity, records the GPT/custom/GPT observations and restores the
 test selection. Its read-only mode and regression tests leave live acceptance
 pending until the real target session completes the round trip.
 
-Perform these from a separate terminal after this engineering session is safely finished.
+Use an isolated test session. Finish or stop tasks there before exiting Desktop.
 Keep private backups local; publish only sanitized pass/fail observations.
 
 - [ ] Installed MSIX: finish/stop tasks, normal exit, GPT -Launch, confirm new task uses the
@@ -118,5 +119,5 @@ Keep private backups local; publish only sanitized pass/fail observations.
 - [ ] Test interrupted transaction recovery on a disposable home, then verify diagnostics and
   byte restoration. Do not crash or corrupt the real Desktop home to test recovery.
 
-v0.2.0 must not be released merely because mocked tests or CI pass. PR merge and release
-remain separate decisions after this acceptance record is completed.
+The v0.2.0 release criteria required manual evidence in addition to mocked tests and CI.
+Merging the PR and approving a release were separate decisions.

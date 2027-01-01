@@ -1,6 +1,6 @@
 # Troubleshooting and recovery
 
-Run `./codex-mode.ps1 Diagnose -Json` first. It makes no writes and never launches the
+From the installation folder or a source checkout, run `./codex-mode.ps1 Diagnose -Json` first. It makes no writes and never launches the
 CLI or Desktop. Redact local paths and identifying values before sharing output. Do not
 attach configuration, backups, credentials or session data.
 
@@ -76,7 +76,14 @@ RouteUnavailable means no entry met every constraint. Verify the catalog, USD ra
 
 ## Launcher
 
-For AgentMissing, install the official executable and check PATH. GatewayOffline requires `StartGateway` or `magpie serve` in another terminal. For PortConflict, check the configured port and selected executable. Never terminate an unfamiliar process. After GatewayLost, pause work and inspect Magpie before retrying. ModelNotListed requires a case-exact catalog ID. For 429, wait or check provider quota.
+| Launcher result | Next step |
+| --- | --- |
+| `AgentMissing` | Install the official executable and check PATH. |
+| `GatewayOffline` | Run `.\Run.bat StartGateway` or start `magpie serve` in another terminal. |
+| `GatewayPortConflict` or `PortConflict` in gateway status | Check the configured port and selected executable. Never terminate an unfamiliar process. |
+| `GatewayLost` | Pause work and inspect Magpie before retrying. |
+| `ModelNotListed` | Match the catalog ID exactly, including case. |
+| `GatewayRateLimited` (HTTP 429) | Wait before retrying and check provider quota. |
 
 ### Desktop identity
 

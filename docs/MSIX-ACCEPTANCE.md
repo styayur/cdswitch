@@ -19,8 +19,9 @@ that distinction when reviewing a hosted result.
 
 ## Disposable hosted Windows investigation
 
-The temporary `test/issue-6-hosted-msix-20261203` branch carries the
-`Disposable hosted MSIX qualification` workflow. It downloads the x64 MSIX
+The temporary `test/issue-6-hosted-msix-20261203` branch hosted the
+`Disposable hosted MSIX qualification` workflow. It is absent from the default branch.
+The following describes the historical setup. The workflow downloads the x64 MSIX
 linked by OpenAI's Windows deployment guide, records its manifest and SHA-256,
 and installs it on a fresh GitHub-hosted Windows runner. The package identity
 must be `OpenAI.Codex_2p2nqsd0c76g0`.
@@ -63,11 +64,13 @@ with an explicit scope. Installation, configuration, activation, normal exit,
 and restoration each have their own observations.
 Redirected console input is permitted for the noninteractive activation probe.
 The operator-driven provider round trip still requires an interactive console.
-The temporary workflow is evidence infrastructure and need not be merged.
-Its optional `source_ref` input accepts a full candidate commit ID. The workflow
+
+The temporary workflow’s optional `source_ref` input accepts a full candidate commit ID. The workflow
 checks out that exact commit and records `SourceCommit` separately from
 `WorkflowCommit`, allowing the merged scripts to be exercised without adding
 the temporary workflow to the default branch.
+
+## Operator acceptance
 
 `scripts/Test-CodexModeSwitcher-MSIX.ps1` records the remaining Windows acceptance
 for issue #6. Run it with PowerShell 7.4+ from an authorized, idle test identity.
@@ -106,7 +109,9 @@ $commit = git -C $candidate rev-parse HEAD
     -OutputPath "$evidence\identity.json"
 ```
 
-Copy `docs/msix-isolation.example.json` into the private evidence directory.
+Save a copy of `docs/msix-isolation.example.json` as `isolation.json` in the private
+evidence directory. Use a fresh report filename for every invocation, including
+separate identity reports if the two sessions share a directory.
 Replace `Protected` with the protected host identity and `Target` with the
 intended test identity. Recheck the target session number after a new logon.
 Fill `Expected` with the authorized provider/model labels. Set the three

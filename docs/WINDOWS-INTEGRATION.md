@@ -1,6 +1,6 @@
 # Windows native integration
 
-v0.2.1 adds a reusable PowerShell module and opt-in native integrations around the existing
+v0.2.1 introduced a reusable PowerShell module and opt-in native integrations around the existing
 Desktop Controller. It does not manage authentication, edit session databases, provide a
 model gateway, run background services, or replace Codex's official configuration.
 
@@ -13,23 +13,28 @@ and review the source. Do not download only `codex-mode.ps1`; the entry point de
 whole `src/` tree.
 
 ```powershell
+# Run from the directory containing the downloaded archive.
 Get-FileHash .\cdswitch-0.4.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 # Compare the complete hash for the exact filename; stop on mismatch.
 Expand-Archive .\cdswitch-0.4.0.zip -DestinationPath .
 pwsh -NoProfile -File .\cdswitch\install.ps1 -Action Install
+
+# For a fresh installation at the default location.
 Import-Module "$env:LOCALAPPDATA\Programs\cdswitch\CodexModeSwitcher.psd1"
 Get-Command -Module CodexModeSwitcher
 ```
 
 The installer uses the standalone program directory
-`%LOCALAPPDATA%\Programs\cdswitch` by default. It preserves `CODEX_HOME`
+`%LOCALAPPDATA%\Programs\cdswitch` for a fresh installation.
+For a custom or migrated installation, import the module from the actual install
+directory. The installer preserves `CODEX_HOME`
 configuration, credentials, sessions, state and backups, and can migrate a v0.1.0/v0.2.0
 single-file entry point with a backup and forwarding shim. See
 [installation, update and removal](INSTALL.md) for update, verify and uninstall.
 
-For a portable checkout, use `Import-Module ./CodexModeSwitcher.psd1`. The archive and
-checkout must stay together with src/ and entry scripts. Nothing changes PSModulePath,
+For a portable checkout, use `Import-Module ./CodexModeSwitcher.psd1`. Keep the manifest,
+`src/` tree and entry scripts together. Nothing changes PSModulePath,
 PATH or your PowerShell profile automatically. Importing the module only defines commands.
 
 If a reviewed download is blocked by Mark of the Web, use Unblock-File on its PowerShell
@@ -148,7 +153,7 @@ Legacy cdx-gpt/cdx-deepseek PowerShell profile blocks use their separate install
 they are outside the three integration types managed here. Module files are also not removed
 by integration uninstall-all.
 
-## Verification boundary
+## Verification boundary for v0.2.1
 
 On 2026-10-12, the complete local syntax/lint/Pester run passed **115 tests**, with no
 failures or skips: all 89 Desktop/config regressions plus 26 module/integration cases.
@@ -170,7 +175,8 @@ observations occurred merely because native file tests or CI passed.
 
 ## Legacy profile shortcuts
 
-These optional functions modify the current user's all-hosts PowerShell profile. They are separate from Terminal/Start Menu integration; preview first and uninstall from the original checkout before moving it:
+Run these commands from a source checkout. The release archive does not include
+`scripts/Install-DesktopShortcut.ps1`. These optional functions modify the current user's all-hosts PowerShell profile. They are separate from Terminal/Start Menu integration; preview first and uninstall from the original checkout before moving it:
 
 ```powershell
 ./scripts/Install-DesktopShortcut.ps1 -DryRun
@@ -185,12 +191,15 @@ Installation backs up the profile and refuses conflicts. Uninstall removes only 
 
 Preview `codex-mode integration uninstall-all`, then add `-Apply` only after reviewing the recorded targets. Remove any legacy profile block separately as above. Keep the distribution in place until both operations finish; moving it first can leave shortcuts pointing to an old location.
 
-Close shells importing the module, then remove only the dedicated checkout or `CodexModeSwitcher` module folder you installed. This does not restore `config.toml`, erase the saved provider, revoke keys or delete private backups/journals/receipts. To reverse a committed provider selection, select the desired GPT/saved provider before removing the tool. See [transaction recovery](TROUBLESHOOTING.md) for interrupted writes. Preserve backups until configuration is verified; there is no blanket data-cleanup command.
+Close shells importing the module. For an installer-managed copy, follow the
+[uninstall procedure](INSTALL.md#uninstall) from a separate extracted archive so
+the installer can restore legacy entries. For a portable copy, remove only the
+dedicated checkout or module folder after saving any local work. This does not restore `config.toml`, erase the saved provider, revoke keys or delete private backups/journals/receipts. To reverse a committed provider selection, select the desired GPT/saved provider before removing the tool. See [transaction recovery](TROUBLESHOOTING.md) for interrupted writes. Preserve backups until configuration is verified; there is no blanket data-cleanup command.
 
-Checksums detect corruption, not independently authenticated provenance. Review downloaded source; do not pipe a remote script into execution. If Windows marks the reviewed files as downloaded, unblock just those files when local policy permits:
+Checksums detect corruption, not independently authenticated provenance. Review downloaded source; do not pipe a remote script into execution. If Windows marks the reviewed files as downloaded, run this from the parent of the reviewed, freshly extracted `cdswitch` directory when local policy permits:
 
 ```powershell
-Get-ChildItem . -Recurse -File -Include *.ps1,*.psm1,*.psd1,*.cs | Unblock-File
+Get-ChildItem -Path .\cdswitch -Recurse -File -Include *.ps1,*.psm1,*.psd1,*.cs | Unblock-File
 ```
 
 Do not change execution policy or bypass organization signing requirements to follow these examples.
